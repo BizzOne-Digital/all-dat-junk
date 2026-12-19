@@ -12,7 +12,7 @@ export function Logo({ className = "", priority = false }: { className?: string;
         width={business.logo.width}
         height={business.logo.height}
         priority={priority}
-        unoptimized
+        sizes="(min-width: 1024px) 200px, 160px"
         className="h-full w-auto object-contain"
       />
     </Link>

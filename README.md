@@ -65,8 +65,8 @@ npm start        # serve production build
 
 ## Assets to replace before launch
 
-- **Logo:** `public/logo/all-dat-junk-logo.svg` is a temporary text placeholder. Drop the client's original logo file in `public/logo/` and update `logo` in `data/business.ts` (path, width, height). Do not edit the logo itself.
-- **Favicon:** replace `app/icon.svg` with `app/icon.png` made from the original logo.
+- **Logo:** `public/logo/all-dat-junk-logo.png` is the client original (unaltered copy also in `_source-assets/`).
+- **Favicon:** `app/icon.png` and `app/apple-icon.png` are generated from the original logo (scaled to fit on black, not cropped).
 - **Photos:** `public/images/*.webp` are the client-supplied images (source archive kept in `_source-assets/`, git-ignored). To swap one, keep the same filename and size.
 
 ## Content rules

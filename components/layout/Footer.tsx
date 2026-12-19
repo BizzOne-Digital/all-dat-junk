@@ -16,7 +16,7 @@ export function Footer() {
     <footer className="texture-grain border-t-4 border-gator bg-ink text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
-          <Logo className="h-24" />
+          <Logo className="h-32" />
           <p className="mt-4 font-display text-2xl font-extrabold italic uppercase text-orange">{business.slogan}</p>
           <p className="mt-2 max-w-xs text-sm text-white/70">
             Dump trailer rentals, junk removal, demolition, and cleanouts across Southeast Louisiana.

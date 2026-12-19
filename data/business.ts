@@ -17,9 +17,9 @@ export const business = {
     "Surrounding Southeast Louisiana communities",
   ],
   logo: {
-    src: "/logo/all-dat-junk-logo.svg",
-    width: 480,
-    height: 240,
+    src: "/logo/all-dat-junk-logo.png",
+    width: 960,
+    height: 673,
     alt: "All Dat Junk logo",
   },
 } as const;

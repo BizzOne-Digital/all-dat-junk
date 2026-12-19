@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="All Dat Junk">
-  <!-- TEMPORARY PLACEHOLDER WORDMARK. Replace this file with the client's original logo file (same path/name, or update data/business.ts). -->
-  <g font-family="Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif" font-style="italic" text-anchor="middle">
-    <text x="240" y="92" font-size="78" fill="#ffffff" stroke="#101110" stroke-width="6" paint-order="stroke">All Dat</text>
-    <text x="240" y="178" font-size="104" fill="#F47721" stroke="#101110" stroke-width="7" paint-order="stroke" letter-spacing="2">JUNK</text>
-  </g>
-  <rect x="70" y="194" width="340" height="30" fill="#8CC63F" transform="skewX(-12) translate(42 0)"/>
-  <text x="240" y="216" font-family="Arial, sans-serif" font-weight="700" font-style="italic" font-size="17" fill="#101110" text-anchor="middle">We Take Your Crap Seriously.</text>
-</svg>

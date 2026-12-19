@@ -69,7 +69,7 @@ export function Header() {
       className={`sticky top-0 z-50 bg-ink text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_rgba(0,0,0,0.45)]" : ""}`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-24 lg:px-8">
-        <Logo className="h-14 sm:h-16 lg:h-20" priority />
+        <Logo className="h-16 sm:h-[4.5rem] lg:h-[5.5rem]" priority />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1 xl:gap-3">
