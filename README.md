@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# All Dat Junk — Website
 
-## Getting Started
+Lead-generation website for All Dat Junk (junk removal, dump trailer rentals, demolition, and cleanouts in Southeast Louisiana).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · MongoDB Atlas + Mongoose · Zod + React Hook Form · Nodemailer · Framer Motion (LazyMotion) · Lucide icons
+
+## Pages
+
+| Route | Purpose |
+|---|---|
+| `/` | Home (hero, benefits strip, 7 service cards, about preview, why choose us, how it works, service area, CTA) |
+| `/about` | About, mission, why choose us, service area |
+| `/services` | All 7 services with anchors (`#dump-trailer-rentals`, `#junk-removal`, `#demolition-services`, `#property-cleanouts`, `#construction-debris-removal`, `#yard-outdoor-cleanup`, `#shed-structure-removal`) |
+| `/get-a-quote` | Quote request form. `?service=<slug>` preselects the service |
+| `/contact` | Contact details and contact form |
+
+APIs (POST only, no GET listing of customer data): `/api/quotes`, `/api/contact`.
+
+No admin panel, accounts, authentication, or payments, as agreed for the Standard package.
+
+## Local setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Notes |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string. Add the hosting IPs (or `0.0.0.0/0` for Vercel) to Atlas Network Access |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | For Gmail: `smtp.gmail.com`, `465`, `true` |
+| `SMTP_USER` / `SMTP_PASS` | Sending account and its **App Password** (Google Account > Security > 2-Step Verification > App passwords). Never commit these |
+| `BUSINESS_EMAIL` | Receives notifications (`alldatjunkllc@gmail.com`) |
+| `NEXT_PUBLIC_SITE_URL` | `https://alldatjunk.org` (canonical URLs, sitemap, Open Graph, JSON-LD) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How the forms work
 
-## Learn More
+1. Client validation (Zod + React Hook Form), errors shown inline. Data is kept if a submission fails.
+2. Server: rate limit (5 per IP / 10 min), 16 KB body limit, JSON-only, honeypot field + minimum fill time, Zod validation and text sanitization.
+3. The submission is saved to MongoDB first (`quoterequests` / `contactmessages` collections).
+4. Emails are sent after the response (`after()`): owner notification for both forms, plus a customer acknowledgment for quotes. If email fails, the record is still saved and a safe log line is written (no customer data in logs).
+5. Quote requests are **requests only**. Nothing confirms availability, pricing, or dates.
 
-To learn more about Next.js, take a look at the following resources:
+Rate limiting is in-memory per server instance. If spam becomes a problem at scale, move it to a shared store (e.g. Upstash Redis).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # development
+npm run lint     # ESLint
+npx tsc --noEmit # type check
+npm run build    # production build
+npm start        # serve production build
+```
 
-## Deploy on Vercel
+## Deploy to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push the repo to GitHub and import it in Vercel (framework auto-detected).
+2. Add all environment variables above in Project Settings > Environment Variables.
+3. Deploy, then point `alldatjunk.org` at the project under Settings > Domains.
+4. After launch: submit `https://alldatjunk.org/sitemap.xml` in Google Search Console and send a test quote and contact message.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Assets to replace before launch
+
+- **Logo:** `public/logo/all-dat-junk-logo.svg` is a temporary text placeholder. Drop the client's original logo file in `public/logo/` and update `logo` in `data/business.ts` (path, width, height). Do not edit the logo itself.
+- **Favicon:** replace `app/icon.svg` with `app/icon.png` made from the original logo.
+- **Photos:** `public/images/*.webp` are the client-supplied images (source archive kept in `_source-assets/`, git-ignored). To swap one, keep the same filename and size.
+
+## Content rules
+
+Business facts live in `data/business.ts` and services in `data/services.ts`. Do not add testimonials, ratings, prices, licenses, years in business, or a street address unless the client confirms them.

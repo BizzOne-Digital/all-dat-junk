@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+import { business } from "@/data/business";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes: { path: string; priority: number }[] = [
+    { path: "", priority: 1 },
+    { path: "/services", priority: 0.9 },
+    { path: "/get-a-quote", priority: 0.9 },
+    { path: "/about", priority: 0.7 },
+    { path: "/contact", priority: 0.7 },
+  ];
+  return routes.map((r) => ({
+    url: `${business.siteUrl}${r.path}`,
+    changeFrequency: "monthly",
+    priority: r.priority,
+  }));
+}
