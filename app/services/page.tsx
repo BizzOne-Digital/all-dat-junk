@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { CtaBanner, HowItWorks, PageHero } from "@/components/shared/sections";
 import { Reveal } from "@/components/shared/Reveal";
 import { JsonLd, servicesJsonLd } from "@/components/shared/JsonLd";
+import { WeRemoveSection } from "@/components/shared/BrandSections";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -81,8 +82,8 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/get-a-quote?service=${s.slug}`} className="btn btn-primary mt-8">
-                    Get a Free Quote <ArrowRight className="size-5" aria-hidden />
+                  <Link href={`/book-online?service=${s.slug}`} className="btn btn-primary mt-8">
+                    Book Online <ArrowRight className="size-5" aria-hidden />
                     <span className="sr-only"> for {s.title}</span>
                   </Link>
                 </Reveal>
@@ -92,6 +93,7 @@ export default function ServicesPage() {
         })}
       </div>
 
+      <WeRemoveSection />
       <HowItWorks />
       <CtaBanner />
     </>

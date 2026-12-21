@@ -141,7 +141,7 @@ export function Header() {
 
         <div className="hidden items-center gap-5 lg:flex">
           <span className="h-10 w-px bg-white/25" aria-hidden />
-          <Link href="/get-a-quote" className="btn btn-primary">
+          <Link href="/book-online" className="btn btn-primary">
             Book Now <ArrowRight className="size-5" aria-hidden />
           </Link>
         </div>
@@ -228,7 +228,7 @@ export function Header() {
               })}
             </ul>
             <div className="mt-6 grid gap-3">
-              <Link href="/get-a-quote" className="btn btn-primary w-full">
+              <Link href="/book-online" className="btn btn-primary w-full">
                 Book Now <ArrowRight className="size-5" aria-hidden />
               </Link>
               <a href={business.phoneHref} className="btn btn-outline w-full">

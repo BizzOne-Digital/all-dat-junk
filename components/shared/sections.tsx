@@ -106,8 +106,8 @@ export function CtaBanner({
           <p className="mt-2 text-lg font-semibold text-ink/85">{text}</p>
         </Reveal>
         <Reveal delay={0.1} className="w-full md:w-auto">
-          <Link href="/get-a-quote" className="btn btn-dark w-full px-8 text-xl md:w-auto">
-            Get a Free Quote <ArrowRight className="size-5" aria-hidden />
+          <Link href="/book-online" className="btn btn-dark w-full px-8 text-xl md:w-auto">
+            Book Online <ArrowRight className="size-5" aria-hidden />
           </Link>
         </Reveal>
       </div>
@@ -158,7 +158,7 @@ export function WhyChooseUs({ heading = "Why Choose All Dat Junk" }: { heading?:
 /* ---------- How it works ---------- */
 
 const steps = [
-  { icon: ClipboardList, title: "Request a Free Quote", text: "Tell us about your cleanup, removal, or trailer rental requirements." },
+  { icon: ClipboardList, title: "Book Online", text: "Pick your service and preferred date, and tell us about your cleanup, removal, or trailer rental." },
   { icon: CalendarCheck, title: "Schedule Your Service", text: "Our team will contact you to confirm your requirements and arrange a suitable date." },
   { icon: Truck, title: "We Haul It Away", text: "Let All Dat Junk handle the hauling, removal, or cleanup." },
 ];
@@ -184,8 +184,8 @@ export function HowItWorks() {
           ))}
         </ol>
         <div className="mt-14 text-center">
-          <Link href="/get-a-quote" className="btn btn-primary">
-            Start With a Free Quote <ArrowRight className="size-5" aria-hidden />
+          <Link href="/book-online" className="btn btn-primary">
+            Book Online Now <ArrowRight className="size-5" aria-hidden />
           </Link>
         </div>
       </div>
@@ -227,8 +227,8 @@ export function ServiceAreaSection() {
               ))}
             </ul>
             <p className="mt-5 text-sm text-white/60">Not sure if we cover your area? Ask us when you request your quote.</p>
-            <Link href="/get-a-quote" className="btn btn-primary mt-8">
-              Get a Free Quote <ArrowRight className="size-5" aria-hidden />
+            <Link href="/book-online" className="btn btn-primary mt-8">
+              Book Online <ArrowRight className="size-5" aria-hidden />
             </Link>
           </Reveal>
         </div>

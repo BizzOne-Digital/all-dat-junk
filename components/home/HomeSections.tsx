@@ -39,8 +39,8 @@ export function HomeHero() {
             Dump trailer rentals, junk removal, and demolition across Southeast Louisiana.
           </p>
           <div className="animate-fade-up mt-8 flex flex-col gap-3 [animation-delay:360ms] min-[480px]:flex-row">
-            <Link href="/get-a-quote" className="btn btn-primary">
-              Get a Free Quote <ArrowRight className="size-5" aria-hidden />
+            <Link href="/book-online" className="btn btn-primary">
+              Book Online <ArrowRight className="size-5" aria-hidden />
             </Link>
             <Link href="/services" className="btn btn-outline">
               View Services <ArrowRight className="size-5" aria-hidden />

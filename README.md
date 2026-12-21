@@ -8,10 +8,10 @@ Lead-generation website for All Dat Junk (junk removal, dump trailer rentals, de
 
 | Route | Purpose |
 |---|---|
-| `/` | Home (hero, benefits strip, 7 service cards, about preview, why choose us, how it works, service area, CTA) |
+| `/` | Home (hero, benefits strip, 7 service cards, "We Remove" flyer section, about preview, why choose us, how it works, gator gallery, service area, CTA). A sticky Call / Book Online bar shows on mobile |
 | `/about` | About, mission, why choose us, service area |
 | `/services` | All 7 services with anchors (`#dump-trailer-rentals`, `#junk-removal`, `#demolition-services`, `#property-cleanouts`, `#construction-debris-removal`, `#yard-outdoor-cleanup`, `#shed-structure-removal`) |
-| `/get-a-quote` | Quote request form. `?service=<slug>` preselects the service |
+| `/book-online` | Online booking form (booking request, confirmed by phone/email). `?service=<slug>` preselects the service. `/get-a-quote`, `/book`, `/quote` redirect here |
 | `/contact` | Contact details and contact form |
 
 APIs (POST only, no GET listing of customer data): `/api/quotes`, `/api/contact`.

@@ -73,7 +73,7 @@ export function QuoteForm() {
     return (
       <div ref={successRef} tabIndex={-1} className="outline-none">
         <FormAlert kind="success">
-          <p className="font-display text-2xl font-extrabold italic uppercase">Request Received</p>
+          <p className="font-display text-2xl font-extrabold italic uppercase">Booking Request Received</p>
           <p className="mt-1">{success}</p>
         </FormAlert>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -170,9 +170,9 @@ export function QuoteForm() {
       )}
 
       <div className="sm:col-span-2">
-        <SubmitButton pending={isSubmitting} label="Request My Free Quote" pendingLabel="Sending Request..." />
+        <SubmitButton pending={isSubmitting} label="Submit My Booking Request" pendingLabel="Sending Request..." />
         <p className="mt-3 text-sm text-charcoal/60">
-          This is a quote request, not a confirmed booking. We never share your information.
+          We will contact you to confirm your booking, price, and time. We never share your information.
         </p>
       </div>
     </form>

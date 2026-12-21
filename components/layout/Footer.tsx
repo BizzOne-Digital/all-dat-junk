@@ -69,8 +69,8 @@ export function Footer() {
           <p className="mt-4 text-sm text-white/75">
             Tell us what you need hauled, removed, or cleaned up. We will get back to you to discuss your project.
           </p>
-          <Link href="/get-a-quote" className="btn btn-primary mt-5">
-            Get a Free Quote <ArrowRight className="size-5" aria-hidden />
+          <Link href="/book-online" className="btn btn-primary mt-5">
+            Book Online <ArrowRight className="size-5" aria-hidden />
           </Link>
         </div>
       </div>

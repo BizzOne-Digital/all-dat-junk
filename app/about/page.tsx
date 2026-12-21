@@ -89,7 +89,7 @@ export default function AboutPage() {
 
       <WhyChooseUs />
       <ServiceAreaSection />
-      <CtaBanner title="Got Junk? Let’s Talk." text="Request your free quote and we will get back to you to discuss your project." />
+      <CtaBanner title="Got Junk? Let’s Talk." text="Book online in minutes. Every quote is free." />
     </>
   );
 }

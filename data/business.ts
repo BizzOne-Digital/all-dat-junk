@@ -28,7 +28,7 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services", hasDropdown: true },
-  { href: "/get-a-quote", label: "Get a Quote" },
+  { href: "/book-online", label: "Book Online" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

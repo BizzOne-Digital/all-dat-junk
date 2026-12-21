@@ -66,8 +66,8 @@ export default function ContactPage() {
                 );
               })}
             </ul>
-            <Link href="/get-a-quote" className="btn btn-primary mt-8">
-              Get a Free Quote <ArrowRight className="size-5" aria-hidden />
+            <Link href="/book-online" className="btn btn-primary mt-8">
+              Book Online <ArrowRight className="size-5" aria-hidden />
             </Link>
           </div>
 

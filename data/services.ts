@@ -37,6 +37,7 @@ export const services: Service[] = [
       "Household Junk and Clutter",
       "Garage and Attic Cleanouts",
       "Mattress and Old Furniture Removal",
+      "Hot Tub Removal",
       "General Junk Hauling",
     ],
   },
@@ -72,6 +73,8 @@ export const services: Service[] = [
       "Move-Out Cleanouts",
       "Eviction Cleanouts",
       "Whole-Home Cleanouts",
+      "Office Cleanouts",
+      "Garage & Shed Cleanouts",
     ],
   },
   {

@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd, localBusinessJsonLd } from "@/components/shared/JsonLd";
 import { MotionProvider } from "@/components/shared/MotionProvider";
+import { MobileBookBar } from "@/components/shared/BrandSections";
 import { business } from "@/data/business";
 
 const barlow = Barlow_Condensed({
@@ -45,7 +46,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-orange focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <MobileBookBar />
         </MotionProvider>
       </body>
     </html>
