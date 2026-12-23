@@ -1,4 +1,3 @@
-import { after } from "next/server";
 import { json, parseFormRequest } from "@/lib/api";
 import { quoteSchema, type QuoteData } from "@/lib/validation";
 import { businessInbox, sendMail, type Row } from "@/lib/mailer";
@@ -45,18 +44,17 @@ export async function POST(req: Request) {
     );
   }
 
-  // Customer acknowledgment runs after the response so the form feels instant.
-  after(() =>
-    sendMail({
-      to: data.email,
-      replyTo: businessInbox(),
-      subject: "We received your booking request - All Dat Junk",
-      title: `Thanks, ${data.fullName.split(" ")[0]}!`,
-      intro:
-        "Your booking request has been received. Our team will review the details and contact you to confirm availability, pricing, and timing. Here is a copy of what you sent:",
-      rows,
-    }),
-  );
+  // Customer acknowledgment is awaited: background work can be cut off on serverless hosting.
+  // A failure here is logged but does not fail the booking, since the business already has it.
+  await sendMail({
+    to: data.email,
+    replyTo: businessInbox(),
+    subject: "We received your booking request - All Dat Junk",
+    title: `Thanks, ${data.fullName.split(" ")[0]}!`,
+    intro:
+      "Your booking request has been received. Our team will review the details and contact you to confirm availability, pricing, and timing. Here is a copy of what you sent:",
+    rows,
+  });
 
   return json({ ok: true, message: SUCCESS }, 201);
 }
