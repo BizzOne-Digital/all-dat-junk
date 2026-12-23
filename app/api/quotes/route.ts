@@ -1,38 +1,19 @@
 import { after } from "next/server";
 import { json, parseFormRequest } from "@/lib/api";
 import { quoteSchema, type QuoteData } from "@/lib/validation";
-import { connectToDatabase } from "@/lib/mongodb";
-import { QuoteRequest } from "@/models/QuoteRequest";
 import { businessInbox, sendMail, type Row } from "@/lib/mailer";
 import { getServiceBySlug } from "@/data/services";
 import { business } from "@/data/business";
 
 const SUCCESS =
-  "Thank you for contacting All Dat Junk! Your quote request has been received. Our team will be in touch to discuss your service and scheduling.";
+  "Thank you for contacting All Dat Junk! Your booking request has been received. Our team will be in touch to confirm your service and scheduling.";
 
 export async function POST(req: Request) {
   const parsed = await parseFormRequest<QuoteData>(req, quoteSchema, "quote");
   if (!parsed.ok) return parsed.response;
   if (parsed.spam) return json({ ok: true, message: SUCCESS }, 201);
 
-  const { website: _w, startedAt: _s, ...data } = parsed.data;
-  void _w;
-  void _s;
-
-  try {
-    await connectToDatabase();
-    await QuoteRequest.create({
-      ...data,
-      preferredDate: data.preferredDate ? new Date(`${data.preferredDate}T12:00:00Z`) : undefined,
-    });
-  } catch (err) {
-    console.error("[api/quotes] Failed to save quote request:", (err as Error)?.name ?? "Error");
-    return json(
-      { ok: false, message: `We could not submit your request right now. Please try again, or call us at ${business.phoneShort}.` },
-      500,
-    );
-  }
-
+  const data = parsed.data;
   const serviceTitle = getServiceBySlug(data.service)?.title ?? data.service;
   const rows: Row[] = [
     ["Full Name", data.fullName],
@@ -47,26 +28,35 @@ export async function POST(req: Request) {
     ["Project Details", data.projectDetails],
   ];
 
-  // Emails run after the response is sent; failures are logged and never lose the saved request.
-  after(async () => {
-    await sendMail({
-      to: businessInbox(),
-      replyTo: data.email,
-      subject: `New Quote Request: ${serviceTitle} - ${data.fullName}`,
-      title: "New Quote Request",
-      intro: "A new quote request was submitted on the website.",
-      rows,
-    });
-    await sendMail({
+  // The business email is the record of the booking, so success is only reported once it is delivered.
+  const delivered = await sendMail({
+    to: businessInbox(),
+    replyTo: data.email,
+    subject: `New Booking Request: ${serviceTitle} - ${data.fullName}`,
+    title: "New Booking Request",
+    intro: "A new booking request was submitted on the website. Reply to this email to reach the customer.",
+    rows,
+  });
+
+  if (!delivered) {
+    return json(
+      { ok: false, message: `We could not submit your request right now. Please try again, or call us at ${business.phoneShort}.` },
+      500,
+    );
+  }
+
+  // Customer acknowledgment runs after the response so the form feels instant.
+  after(() =>
+    sendMail({
       to: data.email,
       replyTo: businessInbox(),
-      subject: "We received your quote request - All Dat Junk",
+      subject: "We received your booking request - All Dat Junk",
       title: `Thanks, ${data.fullName.split(" ")[0]}!`,
       intro:
-        "Your quote request has been received. Our team will review the details and get in touch to discuss your service and scheduling. This is not a confirmed booking; availability and pricing will be confirmed with you directly. Here is a copy of what you sent:",
+        "Your booking request has been received. Our team will review the details and contact you to confirm availability, pricing, and timing. Here is a copy of what you sent:",
       rows,
-    });
-  });
+    }),
+  );
 
   return json({ ok: true, message: SUCCESS }, 201);
 }

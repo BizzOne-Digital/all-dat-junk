@@ -1,8 +1,5 @@
-import { after } from "next/server";
 import { json, parseFormRequest } from "@/lib/api";
 import { contactSchema, type ContactData } from "@/lib/validation";
-import { connectToDatabase } from "@/lib/mongodb";
-import { ContactMessage } from "@/models/ContactMessage";
 import { businessInbox, sendMail } from "@/lib/mailer";
 import { business } from "@/data/business";
 
@@ -13,37 +10,27 @@ export async function POST(req: Request) {
   if (!parsed.ok) return parsed.response;
   if (parsed.spam) return json({ ok: true, message: SUCCESS }, 201);
 
-  const { website: _w, startedAt: _s, ...data } = parsed.data;
-  void _w;
-  void _s;
+  const data = parsed.data;
+  const delivered = await sendMail({
+    to: businessInbox(),
+    replyTo: data.email,
+    subject: `New Website Message: ${data.subject}`,
+    title: "New Contact Message",
+    intro: "A new message was submitted through the website contact form. Reply to this email to reach the sender.",
+    rows: [
+      ["Full Name", data.fullName],
+      ["Email", data.email],
+      ["Phone", data.phone],
+      ["Subject", data.subject],
+      ["Message", data.message],
+    ],
+  });
 
-  try {
-    await connectToDatabase();
-    await ContactMessage.create(data);
-  } catch (err) {
-    console.error("[api/contact] Failed to save contact message:", (err as Error)?.name ?? "Error");
+  if (!delivered) {
     return json(
       { ok: false, message: `We could not send your message right now. Please try again, or call us at ${business.phoneShort}.` },
       500,
     );
   }
-
-  after(async () => {
-    await sendMail({
-      to: businessInbox(),
-      replyTo: data.email,
-      subject: `New Website Message: ${data.subject}`,
-      title: "New Contact Message",
-      intro: "A new message was submitted through the website contact form.",
-      rows: [
-        ["Full Name", data.fullName],
-        ["Email", data.email],
-        ["Phone", data.phone],
-        ["Subject", data.subject],
-        ["Message", data.message],
-      ],
-    });
-  });
-
   return json({ ok: true, message: SUCCESS }, 201);
 }

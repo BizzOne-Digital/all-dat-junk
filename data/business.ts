@@ -8,8 +8,8 @@ export const business = {
   phoneHref: "tel:+19852057201",
   email: "alldatjunkllc@gmail.com",
   emailHref: "mailto:alldatjunkllc@gmail.com",
-  domain: "alldatjunk.org",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://alldatjunk.org").replace(/\/$/, ""),
+  domain: "alldatjunkla.com",
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://alldatjunkla.com").replace(/\/$/, ""),
   serviceAreaShort: "Southeast Louisiana",
   serviceAreas: [
     "Louisiana’s Northshore",
