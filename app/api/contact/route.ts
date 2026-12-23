@@ -11,19 +11,21 @@ export async function POST(req: Request) {
   if (parsed.spam) return json({ ok: true, message: SUCCESS }, 201);
 
   const data = parsed.data;
+  const rows: [string, string][] = [
+    ["Full Name", data.fullName],
+    ["Email", data.email],
+    ["Phone", data.phone],
+    ["Subject", data.subject],
+    ["Message", data.message],
+  ];
+
   const delivered = await sendMail({
     to: businessInbox(),
     replyTo: data.email,
     subject: `New Website Message: ${data.subject}`,
     title: "New Contact Message",
     intro: "A new message was submitted through the website contact form. Reply to this email to reach the sender.",
-    rows: [
-      ["Full Name", data.fullName],
-      ["Email", data.email],
-      ["Phone", data.phone],
-      ["Subject", data.subject],
-      ["Message", data.message],
-    ],
+    rows,
   });
 
   if (!delivered) {
@@ -32,5 +34,16 @@ export async function POST(req: Request) {
       500,
     );
   }
+
+  // Confirmation to the sender (awaited so serverless hosting does not cut it off).
+  await sendMail({
+    to: data.email,
+    replyTo: businessInbox(),
+    subject: "We received your message - All Dat Junk",
+    title: `Thanks, ${data.fullName.split(" ")[0]}!`,
+    intro: "Your message has been received. Our team will get back to you soon. Here is a copy of what you sent:",
+    rows,
+  });
+
   return json({ ok: true, message: SUCCESS }, 201);
 }
